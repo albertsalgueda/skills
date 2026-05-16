@@ -9,7 +9,7 @@ Four Agent Skills for working with [Krea.ai](https://krea.ai). Install once, get
 | **`krea-marketing`** | Commercial creative. Product photography (hero, lifestyle, white-bg, social), video ads (UGC, talking head, demo, before/after), brand-consistent batch generation, click-to-ad from URL. For DTC brands, marketing teams, social media managers. |
 | **`krea-build`** | Patterns for developers writing apps that integrate the Krea API: auth, polling, error handling, validation, frontend snippets for SvelteKit / React / Vue. |
 
-Works with Claude Code, Cursor, Codex, Windsurf, OpenCode, Gemini CLI, OpenClaw, and any agent that picks up `~/.<agent>/skills/<name>/SKILL.md`.
+Works with Claude Code, Cursor, Windsurf, OpenCode, Gemini CLI, OpenClaw, and any agent that picks up `~/.<agent>/skills/<name>/SKILL.md`. Codex CLI is supported at the MCP level only — see [Codex CLI](#codex-cli) below.
 
 ## Install
 
@@ -32,9 +32,15 @@ Registers each skill as `/krea:ai`, `/krea:archviz`, `/krea:marketing`, `/krea:b
 
 ### Codex CLI
 
+Codex CLI (`codex` 0.128.0 as of this writing) has no `skill install` subcommand and does not auto-load `SKILL.md` from `~/.codex/skills/` or anywhere else. Only the MCP server side works today.
+
 ```bash
-codex skill install krea-ai/skills
+codex mcp add krea-public-api --url https://api.krea.ai/mcp --bearer-token-env-var KREA_API_KEY
 ```
+
+That gives Codex access to `mcp__krea-public-api__*` tools (image/video generation, enhancement, model catalog). The routing logic that lives in each `SKILL.md` — when to choose archviz vs marketing playbooks, materials vocabulary, prompt patterns — is **not** loaded by Codex. If you want that guidance in-session, copy the relevant sections from `krea-ai/SKILL.md` etc. into your project's `AGENTS.md`.
+
+See [`INSTALL_MCP.md`](./INSTALL_MCP.md) for the full MCP-only setup, including a known Codex 0.128.0 bug where the registered server can fail on first call even with a valid bearer token.
 
 ### Cursor
 
