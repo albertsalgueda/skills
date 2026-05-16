@@ -6,11 +6,18 @@
 ToolError: mcp__krea-public-api__... is not available
 ```
 
-The Krea MCP server isn't installed. Tell the user to install it and pause. Don't fall back to the API directly — that's what `scripts/` is for, and only for batch pipelines or LoRA training.
+The Krea public-API MCP server isn't installed. Point the user to [`../../INSTALL_MCP.md`](../../INSTALL_MCP.md) at the repo root — one-minute setup (key from <https://www.krea.ai/settings/api-keys>, one register-command per client). Pause until they confirm the tools are visible. Don't fall back to the REST API directly from this skill — that's what `scripts/` is for, and only for batch pipelines or LoRA training.
+
+If the user has `search_krea` / `query_docs_filesystem_krea` but not `list_models`, they installed `docs.krea.ai/mcp` (Mintlify docs search) by mistake instead of `api.krea.ai/mcp` (the public-API MCP). Have them remove the docs one and install the public-API one.
 
 ## Authentication
 
-The MCP handles auth on the Krea side. If you see an explicit auth error from a tool call, the MCP server isn't properly configured. Surface it to the user — don't try to work around it.
+The MCP server uses `Authorization: Bearer ${KREA_API_KEY}` against `https://api.krea.ai/mcp`. The client config handles this — the agent doesn't pass auth per-call. If you see an explicit auth error from a tool call:
+
+- `401 Unauthorized` → key missing, expired, or revoked. Have the user re-issue at <https://www.krea.ai/settings/api-keys> and update their MCP config.
+- `403 Forbidden` → key valid but lacks permission for that model/operation.
+
+Don't try to work around auth errors — surface them.
 
 ## Validation errors
 

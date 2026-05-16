@@ -11,7 +11,24 @@ Four Agent Skills for working with [Krea.ai](https://krea.ai). Install once, get
 
 Works with Claude Code, Cursor, Codex, Windsurf, OpenCode, Gemini CLI, OpenClaw, and any agent that picks up `~/.<agent>/skills/<name>/SKILL.md`.
 
-## Install
+## Install the Krea MCP (required, ~1 minute)
+
+All four skills generate output through the **Krea public-API MCP server**. The MCP must be registered with your agent before the skills can do anything — without it, the `mcp__krea-public-api__*` tools are missing and every skill stalls on first use.
+
+1. Grab an API key at [krea.ai/settings/api-keys](https://www.krea.ai/settings/api-keys) and `export KREA_API_KEY=...` in your shell rc.
+2. Register `https://api.krea.ai/mcp` (transport: streamable HTTP, auth: `Authorization: Bearer ${KREA_API_KEY}`) with your client. Codex one-liner:
+
+   ```bash
+   codex mcp add krea-public-api --url https://api.krea.ai/mcp --bearer-token-env-var KREA_API_KEY
+   ```
+
+3. Verify with the curl probe in [`INSTALL_MCP.md`](./INSTALL_MCP.md).
+
+Full per-client install commands (Codex CLI, Claude Code, Cursor, Cline, Windsurf, OpenClaw, …) and troubleshooting live in **[`INSTALL_MCP.md`](./INSTALL_MCP.md)**.
+
+> Don't confuse `api.krea.ai/mcp` (the public-API MCP this repo needs) with `docs.krea.ai/mcp` (Mintlify docs search). They're different servers — installing the docs one will not give you `list_models` or generation tools.
+
+## Install the skills
 
 ### npm (works across all agents)
 

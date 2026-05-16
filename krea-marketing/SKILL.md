@@ -11,7 +11,9 @@ A vertical skill for product photography, video ads, and brand creative. Built o
 
 ## Bootstrap
 
-Requires the Krea MCP server (`mcp__krea-public-api__*` tools). Inherits all bootstrap and UX rules from `../krea-ai/SKILL.md`. For click-to-ad workflows, also requires `WebFetch` to be available.
+Requires the **Krea public-API MCP server** (`krea-public-api`, endpoint `https://api.krea.ai/mcp`, tools `mcp__krea-public-api__*`). If `mcp__krea-public-api__list_models` is unavailable, point the user to [`INSTALL_MCP.md`](../INSTALL_MCP.md) at the repo root (one-minute setup: key from <https://www.krea.ai/settings/api-keys>, one register-command per client) and pause until they confirm. Inherits all bootstrap and UX rules from `../krea-ai/SKILL.md`. For click-to-ad workflows, also requires `WebFetch` to be available.
+
+> Don't confuse this with `https://docs.krea.ai/mcp` (Mintlify docs search) — that's a different server and won't expose `list_models`.
 
 ## When to use this skill
 

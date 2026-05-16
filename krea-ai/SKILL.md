@@ -13,7 +13,7 @@ For developers building apps that call Krea programmatically (frontend integrati
 
 ## Bootstrap
 
-This skill requires the Krea MCP server. Tools you should see available:
+This skill requires the **Krea public-API MCP server** (`krea-public-api`, endpoint `https://api.krea.ai/mcp`). Tools you should see available:
 
 - `mcp__krea-public-api__list_models`
 - `mcp__krea-public-api__get_model_schema`
@@ -23,7 +23,9 @@ This skill requires the Krea MCP server. Tools you should see available:
 - `mcp__krea-public-api__get_job`
 - `mcp__krea-public-api__upload_asset`
 
-If they're missing, tell the user to install the Krea MCP and pause until they confirm. Don't fall back to the API directly — that's what `scripts/` is for, and only for batch pipelines and LoRA training.
+If `mcp__krea-public-api__list_models` is not available, the MCP isn't installed. Point the user to [`INSTALL_MCP.md`](../INSTALL_MCP.md) at the repo root — it's a one-minute setup (get a key at <https://www.krea.ai/settings/api-keys>, then one register-command per client). Pause until they confirm the tools are available. Don't fall back to the API directly — that's what `scripts/` is for, and only for batch pipelines and LoRA training.
+
+> Disambiguation: `https://docs.krea.ai/mcp` is the Krea **docs search** MCP (Mintlify), not the one this skill uses. If the user has only `search_krea` / `query_docs_filesystem_krea` available, they installed the wrong server.
 
 ### Self-update check (opt-in, ~50ms)
 

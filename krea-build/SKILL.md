@@ -16,6 +16,12 @@ Use this skill when the user is:
 - Designing a content pipeline that runs in CI or production
 - Embedding Krea outputs in a portfolio, document, or tool
 
+## Bootstrap
+
+You'll mostly be hitting the Krea REST API directly from app code (see `references/api-client.md`), but the **prototype-in-chat** step relies on the Krea public-API MCP. If `mcp__krea-public-api__list_models` is unavailable, point the user to [`INSTALL_MCP.md`](../INSTALL_MCP.md) at the repo root — one-minute setup (key from <https://www.krea.ai/settings/api-keys>, one register-command per client). Pause until they confirm. Same `KREA_API_KEY` is used both by the MCP (`Authorization: Bearer ${KREA_API_KEY}`) and by your app's server-side REST calls.
+
+> Don't confuse `api.krea.ai/mcp` (public-API MCP, the one you need) with `docs.krea.ai/mcp` (Mintlify docs search) — they're different servers.
+
 ## Self-update check (opt-in)
 
 Once per session: run `bash /path/to/skills/scripts/update-check.sh`. Prints `UPGRADE_AVAILABLE <local> <remote>` if a newer version is out. Surface that to the user once, then continue. Snoozes 24h→48h→7d. Disable with `touch ~/.krea-skills/update-check-disabled`.
